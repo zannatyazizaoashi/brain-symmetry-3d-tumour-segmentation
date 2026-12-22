@@ -28,3 +28,15 @@ local document is preserved.
 
 This is an academic thesis. See the report for its experimental protocols,
 limitations and acknowledgements.
+
+## Interactive evaluation
+
+1. Select **Code → Download ZIP** and extract the entire folder.
+2. Open **Thesis-Demo.html** in a browser. It runs offline.
+3. To recalculate the scores with Python 3.9 or newer, double-click **Run-Thesis.cmd** on Windows or run `python ThesisDemo.py` from this directory. Run `python ThesisDemo.py --check` for terminal output only.
+
+Choose internal test or validation to compare six thesis configurations. The follow-up view covers four exploratory validation runs. Select Small enhancing tumours there to inspect the 31 smallest positive cases (up to 5,789 reference voxels). The PDF links use the public copy's page numbers.
+
+The included CSV contains sums of per-case Dice scores. The script divides each regional sum by its cohort size and averages the three regional means equally. The small subgroup uses its own denominator. Patient-level records, MRI volumes and trained weights stay private. This demo evaluates saved results. New MRI segmentation requires a trained model and preprocessing pipeline.
+
+The follow-up runs are separate from the submitted thesis. Results reflect one training seed. Green indicates the largest observed value within a view and conveys no significance test.

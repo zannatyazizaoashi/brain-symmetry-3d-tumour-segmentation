@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><title>Brain symmetry | Results</title>
+<style>body{max-width:960px;margin:5vh auto;background:#eef3f6;color:#173047;font:18px/1.55 Segoe UI,Arial;padding:0 3%}h1{letter-spacing:-1px;line-height:1.1}section{background:white;padding:24px;border-radius:16px;margin:18px 0}select{font:inherit;padding:7px;border-radius:8px;color:inherit}article{display:grid;grid-template-columns:220px 1fr 76px;align-items:center;margin:12px 0}i{display:block;background:#5474a2;height:16px;border-radius:3px}b{text-align:right}small{color:#426077}a{color:#007268;margin-right:18px}</style>
+<small>BRAC University &nbsp; / &nbsp; Zannaty Aziza &nbsp; / &nbsp; Solo thesis</small>
+<h1>When does brain symmetry help?</h1>
+<a href="Zannaty_Aziza_Thesis.pdf#page=67">MRI overlays</a><a href="Zannaty_Aziza_Thesis.pdf#page=49">Masking design</a><a href="Zannaty_Aziza_Thesis.pdf#page=61">Thesis results</a>
+<section><select id="split"><option value="test">Thesis · internal test</option><option value="val">Thesis · validation</option><option value="extra">Follow-up · validation</option></select>
+<select id="metric"><option>Mean Dice</option><option>Whole tumour</option><option>Tumour core</option><option>Enhancing tumour</option><option id="small">Small enhancing tumours</option></select>
+<div id="chart"></div><small id="note"></small></section>
+<p>Dice measures overlap with the reference mask. A score of 1 means perfect overlap. Each bar starts at zero. Scores are recalculated from aggregate Dice totals.</p>
+<small>One training seed. Follow-up experiments used validation for checkpoint selection. The small subgroup contains the 31 smallest positive enhancing tumours.</small>
+<script>
+const data=DATA;
+const split=document.querySelector('#split'), metric=document.querySelector('#metric');
+function draw(){
+ const extra=split.value==='extra';
+ document.querySelector('#small').disabled=!extra;
+ if(!extra && metric.selectedIndex===4)metric.selectedIndex=0;
+ const idx=metric.selectedIndex;
+ const rows=Object.entries(data[split.value]).map(([name,v])=>[name.replaceAll('_',' '),v[idx]]);
+ const best=Math.max(...rows.map(r=>r[1]));
+ document.querySelector('#chart').innerHTML=rows.map(([name,v])=>'<article>'+name+'<i style="width:'+v*100+'%;background:'+(v===best?'#008172':'#5474a2')+'"></i><b>'+v.toFixed(4)+'</b></article>').join('');
+ document.querySelector('#note').textContent=(idx===4?31:125)+' cases · Native MRI grid · Highest observed score in green · Exploratory comparisons';
+}
+metric.onchange=split.onchange=draw;draw();
+</script>
