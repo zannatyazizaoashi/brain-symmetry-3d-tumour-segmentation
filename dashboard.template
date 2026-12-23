@@ -97,5 +97,9 @@ function draw(){
  document.querySelector('#chart').innerHTML=rows.map(([name,v])=>'<article>'+name+'<i style="width:'+v*100+'%;background:'+(v===best?'#006b54':'#395875')+'"></i><b>'+v.toFixed(4)+'</b></article>').join('');
 }
 metric.onchange=split.onchange=draw;draw();
-</script></body>
+</script>
+<a class="figure" href="figures/full-sym-jepa.png" aria-label="Open Full Sym-JEPA architecture at full size">
+  <img class="plot" src="figures/full-sym-jepa.png" alt="Full Sym-JEPA. A student Swin Transformer learns to predict hidden MRI features with guidance from a teacher. Its encoder weights transfer to Swin UNETR, where the decoder produces three tumour masks.">
+</a>
+</body>
 </html>
