@@ -3,6 +3,31 @@
 <small>BRAC University &nbsp; / &nbsp; Zannaty Aziza &nbsp; / &nbsp; Solo thesis</small>
 <h1>When does brain symmetry help?</h1>
 <a href="Zannaty_Aziza_Thesis.pdf#page=67">MRI overlays</a><a href="Zannaty_Aziza_Thesis.pdf#page=49">Masking design</a><a href="Zannaty_Aziza_Thesis.pdf#page=61">Thesis results</a>
+<style>
+.scans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;text-align:center}
+.scans img{display:block;width:100%;height:clamp(180px,30vw,330px);object-fit:contain;background:black;border-radius:8px}
+.plot{width:100%;display:block;margin-top:20px;border-radius:16px}
+select{max-width:100%;margin:4px 0}
+</style>
+<section>
+<select id="scan" aria-label="Validation scan"><option value="67">FLAIR · slice 91</option><option value="68">T1CE · slice 107</option><option value="69">T1CE · slice 68</option></select>
+<select id="method" aria-label="Prediction"><option value="5">Mask only</option><option value="3">Scratch</option><option value="4">Standard JEPA</option><option value="6">Loss only</option><option value="7">Full Sym-JEPA (0.50)</option><option value="8">Full Sym-JEPA (0.25)</option></select>
+<div class="scans"><div>Input MRI<img alt="Original MRI"></div><div>Reference annotation<img alt="Expert contours"></div><div>Model prediction<img alt="Predicted contours"></div></div>
+<small>Saved BraTS 2021 validation examples from thesis figures 5.7–5.9. Each image shows one axial slice. The scores below cover complete 3D volumes.</small>
+</section>
+<script>
+const scan=document.querySelector('#scan'), method=document.querySelector('#method');
+function showScan(){
+ document.querySelectorAll('.scans img').forEach((img,index)=>{
+  const panel=[1,2,method.value][index];
+  img.src='figures/'+scan.value+'-I'+panel+'.png';
+ });
+}
+scan.onchange=method.onchange=showScan;
+showScan();
+</script>
+<a href="figures/comparison.png"><img class="plot" alt="Validation and internal test comparison" src="figures/comparison.png"></a>
+<a href="figures/followup.png"><img class="plot" alt="Follow-up validation results" src="figures/followup.png"></a>
 <section><select id="split"><option value="test">Thesis · internal test</option><option value="val">Thesis · validation</option><option value="extra">Follow-up · validation</option></select>
 <select id="metric"><option>Mean Dice</option><option>Whole tumour</option><option>Tumour core</option><option>Enhancing tumour</option><option id="small">Small enhancing tumours</option></select>
 <div id="chart"></div><small id="note"></small></section>
