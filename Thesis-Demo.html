@@ -1,17 +1,68 @@
-<!doctype html><meta charset=utf-8><title>Brain symmetry | Results</title>
-<style>body{max-width:960px;margin:5vh auto;background:#eef3f6;color:#173047;font:18px/1.55 Segoe UI,Arial;padding:0 3%}h1{letter-spacing:-1px;line-height:1.1}section{background:white;padding:24px;border-radius:16px;margin:18px 0}select{font:inherit;padding:7px;border-radius:8px;color:inherit}article{display:grid;grid-template-columns:220px 1fr 76px;align-items:center;margin:12px 0}i{display:block;background:#5474a2;height:16px;border-radius:3px}b{text-align:right}small{color:#426077}a{color:#007268;margin-right:18px}</style>
-<small>BRAC University &nbsp; / &nbsp; Zannaty Aziza &nbsp; / &nbsp; Solo thesis</small>
-<h1>When does brain symmetry help?</h1>
-<a href="Zannaty_Aziza_Thesis.pdf#page=67">MRI overlays</a><a href="Zannaty_Aziza_Thesis.pdf#page=49">Masking design</a><a href="Zannaty_Aziza_Thesis.pdf#page=61">Thesis results</a>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain symmetry | Results</title>
 <style>
-.scans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;text-align:center}
-.scans img{display:block;width:100%;height:clamp(180px,30vw,330px);object-fit:contain;background:black;border-radius:8px}
-.plot{width:100%;display:block;margin-top:20px;border-radius:16px}
-select{max-width:100%;margin:4px 0}
+* { box-sizing: border-box }
+body {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 4% 48px;
+  font: 18px/1.45 "Times New Roman", Times, serif;
+  color: #172b41;
+  background: white;
+}
+header { text-align: center; border-top: 3px solid #172b41; padding-top: 16px }
+.byline { letter-spacing: .04em; font-size: 18px }
+h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; margin: 8px 0 18px }
+nav, .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center }
+nav { gap: 8px 30px; padding: 9px 0; border-block: 1px solid #b4bfc7 }
+a { color: #174b60; text-underline-offset: 4px; text-decoration-thickness: 1px }
+a:hover { color: #00664f }
+.controls { gap: 12px; margin: 22px 0 16px }
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #95a4b1;
+  background: white;
+  border-radius: 3px;
+  padding: 6px 12px;
+  min-width: 220px;
+  max-width: 100%;
+  cursor: pointer;
+}
+:focus-visible { outline: 2px solid #00725b; outline-offset: 3px }
+.scans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; font-weight: bold }
+.scans img { display: block; width: 100%; height: clamp(205px, 40vh, 358px); object-fit: contain; background: black; margin-top: 7px }
+small, p { display: block; font-size: 16px; color: #384b5c; margin: 14px auto 0; text-align: center }
+section, .figure { display: block; padding-bottom: 22px; border-bottom: 1px solid #b4bfc7; break-inside: avoid }
+.figure { padding-top: 20px }
+.plot { display: block; width: 100% }
+article { display: grid; grid-template-columns: 210px 1fr 70px; align-items: center; padding: 7px 0; border-bottom: 1px solid #e5ebef }
+i { display: block; height: 13px }
+b { text-align: right; font-variant-numeric: tabular-nums }
+@media(max-width: 650px) {
+  body { padding: 18px 4%; font-size: 16px }
+  .scans { grid-template-columns: 1fr }
+  .controls { gap: 6px }
+  article { grid-template-columns: 42% 1fr 55px }
+  nav { gap: 12px }
+}
 </style>
+</head>
+<body>
+<header>
+<div class="byline">BRAC University / Zannaty Aziza</div>
+<h1>When does brain symmetry help?</h1>
+<nav><a href="Zannaty_Aziza_Thesis.pdf#page=67">MRI overlays</a><a href="Zannaty_Aziza_Thesis.pdf#page=49">Masking design</a><a href="Zannaty_Aziza_Thesis.pdf#page=61">Thesis results</a></nav>
+</header>
 <section>
+<div class="controls">
 <select id="scan" aria-label="Validation scan"><option value="67">FLAIR · slice 91</option><option value="68">T1CE · slice 107</option><option value="69">T1CE · slice 68</option></select>
 <select id="method" aria-label="Prediction"><option value="5">Mask only</option><option value="3">Scratch</option><option value="4">Standard JEPA</option><option value="6">Loss only</option><option value="7">Full Sym-JEPA (0.50)</option><option value="8">Full Sym-JEPA (0.25)</option></select>
+</div>
 <div class="scans"><div>Input MRI<img alt="Original MRI"></div><div>Reference annotation<img alt="Expert contours"></div><div>Model prediction<img alt="Predicted contours"></div></div>
 <small>Saved BraTS 2021 validation examples from thesis figures 5.7–5.9. Each image shows one axial slice. The scores below cover complete 3D volumes.</small>
 </section>
@@ -26,13 +77,13 @@ function showScan(){
 scan.onchange=method.onchange=showScan;
 showScan();
 </script>
-<a href="figures/comparison.png"><img class="plot" alt="Validation and internal test comparison" src="figures/comparison.png"></a>
-<a href="figures/followup.png"><img class="plot" alt="Follow-up validation results" src="figures/followup.png"></a>
-<section><select id="split"><option value="test">Thesis · internal test</option><option value="val">Thesis · validation</option><option value="extra">Follow-up · validation</option></select>
-<select id="metric"><option>Mean Dice</option><option>Whole tumour</option><option>Tumour core</option><option>Enhancing tumour</option><option id="small">Small enhancing tumours</option></select>
-<div id="chart"></div><small id="note"></small></section>
-<p>Dice measures overlap with the reference mask. A score of 1 means perfect overlap. Each bar starts at zero. Scores are recalculated from aggregate Dice totals.</p>
-<small>One training seed. Follow-up experiments used validation for checkpoint selection. The small subgroup contains the 31 smallest positive enhancing tumours.</small>
+<a class="figure" href="figures/comparison.png"><img class="plot" alt="Validation and internal test comparison" src="figures/comparison.png"></a>
+<a class="figure" href="figures/followup.png"><img class="plot" alt="Follow-up validation results" src="figures/followup.png"></a>
+<section>
+<div class="controls"><select id="split" aria-label="Experiment group"><option value="test">Thesis · internal test</option><option value="val">Thesis · validation</option><option value="extra">Follow-up · validation</option></select>
+<select id="metric" aria-label="Evaluation metric"><option>Mean Dice</option><option>Whole tumour</option><option>Tumour core</option><option>Enhancing tumour</option><option id="small">Small enhancing tumours</option></select>
+</div>
+<div id="chart"></div></section>
 <script>
 const data={"val": {"Scratch": [0.8654688745626666, 0.8928456310384, 0.8807816693872, 0.8227793232624], "Standard_JEPA": [0.8650404376512, 0.887642540448, 0.8807595691232, 0.8267192033824], "Mask_Only": [0.8623513318378666, 0.8931495692648, 0.8767981086119999, 0.8171063176368], "Loss_Only": [0.8657201843626667, 0.8920327547112, 0.8857658012584, 0.8193619971184001], "Full_Sym_JEPA": [0.869191917984, 0.892886642156, 0.8823088967231999, 0.8323802150727999], "Full_Sym_Lambda025": [0.8642682903917333, 0.8924888371895999, 0.8787927433239999, 0.8215232906615999]}, "test": {"Scratch": [0.8842106837949333, 0.9273714351887999, 0.8903913911568, 0.8348692250392], "Standard_JEPA": [0.8787264221970666, 0.9228046045360001, 0.8887484948632, 0.824626167192], "Mask_Only": [0.8901546227965333, 0.9273835120616, 0.8994487350064001, 0.8436316213216001], "Loss_Only": [0.8786160486869333, 0.9247111468808, 0.8836137002664, 0.8275232989136], "Full_Sym_JEPA": [0.8828626009650666, 0.9272496865591999, 0.8943386482392, 0.8269994680968], "Full_Sym_Lambda025": [0.8826102467181334, 0.9250062389456, 0.8870461413640001, 0.8357783598448]}, "extra": {"A2": [0.8679314601530667, 0.8928335748424, 0.8813939770184, 0.8295668285984, 0.7188064243548387], "A2_bilateral_decoder": [0.8694141723725333, 0.8936479971192, 0.8850117787624, 0.829582741236, 0.7161384655709677], "asym-only": [0.8620480052216, 0.893408220392, 0.8739622119680001, 0.8187735833048, 0.6980382637645162], "targeted": [0.8715914974576, 0.8929782672648, 0.8866696232208, 0.8351266018872, 0.7262503789903225]}};
 const split=document.querySelector('#split'), metric=document.querySelector('#metric');
@@ -43,8 +94,8 @@ function draw(){
  const idx=metric.selectedIndex;
  const rows=Object.entries(data[split.value]).map(([name,v])=>[name.replaceAll('_',' '),v[idx]]);
  const best=Math.max(...rows.map(r=>r[1]));
- document.querySelector('#chart').innerHTML=rows.map(([name,v])=>'<article>'+name+'<i style="width:'+v*100+'%;background:'+(v===best?'#008172':'#5474a2')+'"></i><b>'+v.toFixed(4)+'</b></article>').join('');
- document.querySelector('#note').textContent=(idx===4?31:125)+' cases · Native MRI grid · Highest observed score in green · Exploratory comparisons';
+ document.querySelector('#chart').innerHTML=rows.map(([name,v])=>'<article>'+name+'<i style="width:'+v*100+'%;background:'+(v===best?'#006b54':'#395875')+'"></i><b>'+v.toFixed(4)+'</b></article>').join('');
 }
 metric.onchange=split.onchange=draw;draw();
-</script>
+</script></body>
+</html>
