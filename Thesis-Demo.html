@@ -98,8 +98,42 @@ function draw(){
 }
 metric.onchange=split.onchange=draw;draw();
 </script>
-<a class="figure" href="figures/full-sym-jepa.png" aria-label="Open Full Sym-JEPA architecture at full size">
-  <img class="plot" src="figures/full-sym-jepa.png" alt="Full Sym-JEPA. A student Swin Transformer learns to predict hidden MRI features with guidance from a teacher. Its encoder weights transfer to Swin UNETR, where the decoder produces three tumour masks.">
-</a>
+<section id="architecture">
+  <div class="controls">
+    <label for="arch-model"><strong>Model architecture</strong></label>
+    <select id="arch-model" aria-label="Choose a model architecture">
+      <optgroup label="Original thesis">
+        <option value="arch-scratch">Scratch</option>
+        <option value="arch-standard">Standard JEPA</option>
+        <option value="arch-mask">Mask-only</option>
+        <option value="arch-loss">Loss-only</option>
+        <option value="full-sym-jepa" selected>Full Sym-JEPA (0.50)</option>
+        <option value="arch-full025">Full Sym-JEPA (0.25)</option>
+      </optgroup>
+      <optgroup label="Follow-up experiments">
+        <option value="arch-a2">A2</option>
+        <option value="arch-bilateral">A2 bilateral decoder</option>
+        <option value="arch-asym">Asymmetry-only</option>
+        <option value="arch-targeted">Targeted ET weighting</option>
+        <option value="arch-uniform">Uniform ET weighting (control)</option>
+      </optgroup>
+    </select>
+  </div>
+  <a id="arch-link" href="figures/full-sym-jepa.png" aria-label="Open selected architecture at full size">
+    <img id="arch-image" class="plot" src="figures/full-sym-jepa.png" alt="Full Sym-JEPA architecture">
+  </a>
+</section>
+<script>
+const archSelector=document.querySelector('#arch-model');
+function updateArchitecture(){
+ const path='figures/'+archSelector.value+'.png';
+ const image=document.querySelector('#arch-image');
+ image.src=path;
+ image.alt=archSelector.options[archSelector.selectedIndex].text+' architecture';
+ document.querySelector('#arch-link').href=path;
+}
+archSelector.onchange=updateArchitecture;
+updateArchitecture();
+</script>
 </body>
 </html>
